@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package alice.checkers.module.v1;
+
+import "cosmos/app/v1alpha1/module.proto";
+
+// Module is the app config object of the module:
+// Tell the app config which Go package to import when instantiating the module via depinject.
+// It binds the proto Module config (alice.checkers.module.v1.Module) to the Go module implementation
+// package (e.g., github.com/alice/checkers). So the app can “wire” the module without hard-coding it.
+// Learn more: https://docs.cosmos.network/main/building-modules/depinject
+message Module {
+  option (cosmos.app.v1alpha1.module) = {go_import: "github.com/alice/checkers"};
+
+  // authority defines the custom module authority.
+  // if not set, defaults to the governance module.
+  string authority = 1;
+}

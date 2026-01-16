@@ -1,0 +1,19 @@
+// Define the facts of the module here.
+syntax = "proto3";
+package alice.checkers.v1;
+
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "github.com/alice/checkers";
+
+// Params defines on chain ( part of state ) module configuration knobs.
+// These parameters can be changed via governance proposals allowing
+// to modify the module behavior without recompiling the code.
+message Params {} // Empty for now for scaffolding purposes.
+
+// GenesisState represents the state of the module since module's inception.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [(gogoproto.nullable) = false];
+}
